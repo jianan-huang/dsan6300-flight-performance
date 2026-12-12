@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - results.qmd
+  resources:
+    - assets/**
+
+website:
+  title: "A month on the ground"
+  description: "A SQL investigation of US airline departures in February 2024 by Jianan Huang."
+  navbar:
+    title: "A month on the ground"
+    background: light
+    collapse-below: lg
+    left:
+      - href: index.qmd
+        text: The story
+      - href: results.qmd
+        text: Explore results
+  page-footer:
+    left: "Jianan Huang · DSAN 6300 · February 2024 data"
+    right:
+      - text: "Data notes"
+        href: index.html#data-notes
+
+format:
+  html:
+    theme: default
+    css: styles.css
+    lang: en
+    toc: true
+    toc-depth: 2
+    toc-title: "On this page"
+    code-copy: true
+    code-overflow: wrap
+    smooth-scroll: true
+    link-external-newwindow: true
+    title-block-style: default
+    fontsize: 18px
+    linestretch: 1.65
+
+execute:
+  enabled: false

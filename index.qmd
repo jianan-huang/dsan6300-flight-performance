@@ -1,0 +1,137 @@
+---
+title: "A month on the ground"
+subtitle: "How calendar exposure and small samples shape the interpretation of departure delays."
+author: "Jianan Huang"
+body-classes: story-page
+---
+
+::: {.eyebrow}
+FEBRUARY 2024 · US AIRLINE DEPARTURES · DSAN 6300
+:::
+
+A weekday ranking changes when the calendar is taken into account. An airport’s highest average can rest on just two flights. Across **519,221 scheduled flight records**, the most useful comparisons keep the denominator in view.
+
+<div class="stat-strip" aria-label="Dataset summary">
+  <div><strong>519,221</strong><span>scheduled flight records</span></div>
+  <div><strong>15</strong><span>reporting airlines</span></div>
+  <div><strong>0.58%</strong><span>of scheduled flights cancelled</span></div>
+</div>
+
+This report follows a month of departures through daily schedules, airline extremes, airport averages, and recorded cancellation causes. All eight question and subquestion outputs were executed in **MySQL 8.4.7 on AWS RDS**, then reconciled against the assigned source CSV. [Explore every result](results.qmd).
+
+## The weekly schedule sets the rhythm
+
+Daily scheduled flights range from **15,501 on February 3** to **19,175 on February 23**. Recurring dips are visible throughout the month. A trailing three-day average smooths those daily changes while preserving the broader schedule pattern.
+
+::: {.chart-scroll}
+![Daily scheduled flight counts and their trailing three-day average for February 1–29, 2024.](assets/daily-flights.svg)
+:::
+
+::: {.figure-note}
+Source: SQL Q7. Counts include cancelled flights because these are scheduled records. The shaded first two dates use one- and two-day windows; January data were not supplied. The vertical scale begins at 14,500 flights. Charts can be scrolled horizontally on smaller screens.
+:::
+
+### A different view of the busiest weekday
+
+For **performed flights**, excluding cancellations, **Thursday ranks first with 93,859 flights**. February 2024 contains five Thursdays and four occurrences of every other weekday, so the monthly ranking gives Thursday an extra day of exposure.
+
+::: {.chart-scroll}
+![Thursday leads the monthly total of performed flights, with five Thursday dates compared with four for each other weekday.](assets/weekday-totals.svg)
+:::
+
+Dividing each monthly total by its number of dates brings **Friday to 18,795 performed flights per occurrence**, just above **Thursday’s 18,772**. The difference is about 23 flights per day. Calendar exposure explains much of Thursday’s lead in the assignment’s total-count ranking.
+
+::: {.chart-scroll}
+![Friday narrowly leads Thursday after dividing performed flights by the number of occurrences of each weekday.](assets/weekday-normalized.svg)
+:::
+
+::: {.figure-note}
+Source: SQL Q3; occurrence counts come from the 29 dates in Q7. The first chart answers the assigned monthly-total ranking. The second is a supporting normalization. Diverted flights remain included in performed flights.
+:::
+
+## Airline extremes describe individual flights
+
+The largest recorded departure delay for **American Airlines is 2,816 minutes—46 hours and 56 minutes**. At the other end of this ranking, Southwest’s maximum is **505 minutes**. Each point below represents the single largest departure delay observed for that airline during the month.
+
+::: {.chart-scroll}
+![Maximum recorded departure delay for each of 15 airlines, from Southwest at 505 minutes to American at 2,816 minutes.](assets/airline-max-delay.svg)
+:::
+
+::: {.figure-note}
+Source: SQL Q1. Airline names are shortened for the chart; full names appear in the results table. Single-flight extremes depend on the observed flights and do not measure an airline’s typical performance.
+:::
+
+Early departures have a separate meaning in the data. The source field `DepDelay` is negative when a flight departs early. Converting the minimum value to a positive magnitude shows **Spirit’s largest recorded early departure at 96 minutes**, followed by Alaska at 88 minutes.
+
+::: {.chart-scroll}
+![Largest recorded early departure for each airline, expressed as a positive number of minutes.](assets/airline-max-early.svg)
+:::
+
+::: {.figure-note}
+Source: SQL Q2. Early departures and late departures are shown separately because they answer different questions. These records alone do not establish why an unusually early or late departure occurred.
+:::
+
+## Airport averages need their sample counts
+
+Using the question’s rule that early departures count as zero delay, **Devils Lake Regional (DVL)** has the highest airport average: **78.02 minutes** across **48 flights with known departure delay**.
+
+The airline-specific comparison produces an even sharper example. **Republic’s Fort Myers (RSW) average is 431 minutes, based on only two recorded departures with known delay.** That small denominator matters when interpreting its position above other airline–airport combinations.
+
+::: {.chart-scroll}
+![For each airline, its departure airport with the highest average signed delay, with the number of flights with known delay shown alongside. Republic at RSW leads with 431 minutes from two flights.](assets/airline-airport-averages.svg)
+:::
+
+::: {.figure-note}
+Source: SQL Q5; the sample-size column is a supporting count from the same assigned CSV. Q5 uses signed delay, so early departures can reduce the average. Q4 uses the zero-floored `DepDelayMinutes` measure. Missing delays are excluded from both averages.
+:::
+
+The counts help distinguish broad exposure from a small set of observations: Southwest’s selected airport, SFO, has **495** flights with known delay; Endeavor’s ABY has **four**, and Republic’s RSW has **two**. The table identifies where each airline’s observed mean is largest within this month. A reliability comparison would also need delay distributions, flight volume, and a longer observation period.
+
+## Weather accounts for most recorded cancellations
+
+There are **3,002 cancelled flights**, or **0.58% of all scheduled records**. The recorded weather category accounts for **1,904 cancellations (63.4%)**, followed by carrier reasons and the National Air System.
+
+::: {.chart-scroll}
+![Weather accounts for 1,904 cancellations, carrier reasons for 711, the National Air System for 387, and security for zero.](assets/cancellation-reasons.svg)
+:::
+
+::: {.figure-note}
+Source: SQL Q6a for the cancellation total; cause totals are supporting counts from the assigned CSV. Percentages use all 3,002 cancellations as their denominator. Reasons are the dataset’s reported categories, not independently verified causal explanations.
+:::
+
+Question 6b asks a local question: which reason is most frequent at each departure airport? **217 airports have at least one cancellation**, and **19 airports have a tie** for their most frequent reason. Eighteen have two tied reasons and one has three, producing **237 result rows**.
+
+::: {.chart-scroll}
+![Twelve airports with the largest count for their most frequent cancellation reason, with weather-only modes shown in teal.](assets/airport-cancellation-modes.svg)
+:::
+
+::: {.figure-note}
+Source: SQL Q6b. Bars count cancellations for the airport’s leading reason, rather than all its cancellations. Teal indicates weather is the sole most frequent reason. [Search all 237 result rows](results.html?question=6b).
+:::
+
+## Reading the month fairly
+
+The SQL results become more informative when each measure carries its definition: monthly weekday totals alongside calendar exposure; airport averages alongside sample counts; and cancellation modes alongside their ties. Those choices affect the interpretation as much as the rank itself.
+
+The database work also exposed a lookup gap: airport ID **16869 (XWA)** is missing from the supplied airport-ID dimension, and its old code label points to a different location. Airport-code joins preserve its **141 departures**, with an explicit FAA-verified name correction in Q6b.
+
+<div class="closing-links">
+<a href="results.html">Explore the complete results</a>
+</div>
+
+## Data notes {#data-notes}
+
+<details>
+<summary>Source, calculation choices, and limitations</summary>
+
+The source is the assigned **February 2024 Reporting Carrier On-Time Performance** extract from the [Bureau of Transportation Statistics](https://www.transtats.bts.gov/). The 519,221 records cover all 29 dates and 15 reporting airlines.
+
+- **Flight counts:** Q3 counts performed flights (`Cancelled = 0`), including diversions. Q7 counts all scheduled flight records. Monthly weekday totals are also normalized by the number of dates for the supporting comparison.
+- **Delay averages:** Q4 uses nonnegative delay, treating early departures as zero. Q5 uses signed delay, so early departures can reduce its average. The 2,876 missing departure-delay values are excluded from averages. Small airport samples require particular care.
+- **Rolling windows:** February 1 and 2 use the available one and two days; later windows contain three days. January data were not supplied.
+- **Cancellation ties:** Q6b preserves every most-frequent reason. Eighteen airports have two tied reasons and one has three, giving 237 rows across 217 airports. Reported reason categories are descriptive records, not independently verified causal explanations.
+- **Airport names:** The supplied airport-ID lookup omits XWA / 16869, and its code lookup uses an obsolete Alaska label. Q6b explicitly uses **Williston, ND: Williston Basin International**, verified against the source city and the [FAA airport record](https://www.faa.gov/AIR_TRAFFIC/FLIGHT_INFO/AERONAV/PROCEDURES/application/index.cfm?event=procedure.results&nasrId=XWA&tab=charts). The source files and database tables remain unchanged.
+
+Every result was executed on AWS RDS MySQL 8.4.7 and checked against independent calculations over the original CSV. These one-month comparisons do not adjust for route mix, exposure, or seasonality.
+
+</details>

@@ -1,2 +1,5 @@
-# dsan6300-flight-performance
-February 2024 airline departure performance: a Quarto data story for DSAN 6300 by Jianan Huang.
+# dsan6300 flight performance
+
+February 2024 airline departure performance, by Jianan Huang.
+
+Quarto source: `index.qmd` and `results.qmd`. Run `quarto render` to build the site in `docs/`.

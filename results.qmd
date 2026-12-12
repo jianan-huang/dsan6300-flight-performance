@@ -1,0 +1,23 @@
+---
+title: "Explore the results"
+subtitle: "Every row from the verified RDS queries."
+toc: false
+---
+
+Select a question to inspect its full output. Search matches any visible field. The [data notes](index.html#data-notes) explain the calculation choices and limitations.
+
+<div class="result-controls">
+  <div><label for="question-select">Question</label><select id="question-select"><option value="1">Q1 · Maximum departure delay</option><option value="2">Q2 · Maximum early departure</option><option value="3">Q3 · Weekday ranking</option><option value="4">Q4 · Highest-delay airport</option><option value="5">Q5 · Airport by airline</option><option value="6a">Q6a · Cancellations</option><option value="6b">Q6b · Cancellation reasons by airport</option><option value="7">Q7 · Three-day moving average</option></select></div>
+  <div><label for="result-search">Search results</label><input id="result-search" type="search" placeholder="Airline, airport, reason…" autocomplete="off"></div>
+</div>
+<div class="result-heading"><h2 id="result-title">Loading results…</h2></div>
+<p id="result-count" class="figure-note" aria-live="polite"></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable query results"><table id="results-table" class="data-table"><thead></thead><tbody></tbody></table></div>
+<noscript>Enable JavaScript to use the searchable table. The key findings and charts are available on <a href="index.html">the story page</a>.</noscript>
+<script src="assets/results.js" defer></script>
+
+::: {.callout-note}
+## Why Q6b has 237 rows
+
+The results cover 217 airports. Nineteen have tied leading reasons: eighteen have two reasons tied and one has three. The query preserves every tied reason.
+:::

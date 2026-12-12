@@ -1,0 +1,50 @@
+{
+  "source": "Assigned BTS February 2024 CSV; primary results executed on AWS RDS MySQL 8.4.7",
+  "scheduled_flights": 519221,
+  "cancelled_flights": 3002,
+  "cancellation_rate_pct": 0.5781738411967158,
+  "cancellation_causes": {
+    "Carrier": 711,
+    "Weather": 1904,
+    "National Air System": 387,
+    "Security": 0
+  },
+  "weekday_occurrences": {
+    "Thursday": 5,
+    "Friday": 4,
+    "Saturday": 4,
+    "Sunday": 4,
+    "Monday": 4,
+    "Tuesday": 4,
+    "Wednesday": 4
+  },
+  "weekday_flights_per_occurrence": {
+    "Thursday": 18771.8,
+    "Friday": 18794.75,
+    "Monday": 18604.75,
+    "Sunday": 18357.25,
+    "Wednesday": 17273.5,
+    "Tuesday": 16647.5,
+    "Saturday": 15912.25
+  },
+  "q5_known_delay_sample_sizes": {
+    "Alaska Airlines Inc.: AS": 166,
+    "Allegiant Air: G4": 26,
+    "American Airlines Inc.: AA": 83,
+    "Delta Air Lines Inc.: DL": 29,
+    "Endeavor Air Inc.: 9E": 4,
+    "Envoy Air: MQ": 9,
+    "Frontier Airlines Inc.: F9": 16,
+    "Hawaiian Airlines Inc.: HA": 12,
+    "JetBlue Airways: B6": 29,
+    "PSA Airlines Inc.: OH": 58,
+    "Republic Airline: YX": 2,
+    "SkyWest Airlines Inc.: OO": 48,
+    "Southwest Airlines Co.: WN": 495,
+    "Spirit Air Lines: NK": 21,
+    "United Air Lines Inc.: UA": 86
+  },
+  "q4_known_delay_sample_size": 48,
+  "airports_with_cancellations": 217,
+  "airports_with_tied_reasons": 19
+}
